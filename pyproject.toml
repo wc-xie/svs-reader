@@ -1,0 +1,30 @@
+[build-system]
+requires      = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name        = "svs-reader"
+version     = "0.1.0"
+description = "Universal SVS pathology slide channel & metadata extractor"
+readme      = "README.md"
+license     = { text = "MIT" }
+requires-python = ">=3.10"
+
+dependencies = [
+    "tifffile",
+    "numpy",
+    "Pillow",
+]
+
+[project.optional-dependencies]
+openslide = ["openslide-python"]
+
+[project.scripts]
+# CLI: svs-reader slide.svs [options]
+svs-reader     = "svs_reader.extractor:main"
+# GUI launcher: svs-reader-gui
+svs-reader-gui = "svs_reader.gui:main"
+
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["svs_reader*"]
